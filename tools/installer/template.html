@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FM1-ESP32-Soundboard installer</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.4rem; margin-bottom: 0; }
+  #details { font-size: .8rem; opacity: .7; overflow-wrap: anywhere; }
+  button { font: inherit; padding: .45rem .9rem; margin: .2rem .3rem .2rem 0; }
+  #flash { font-weight: 600; }
+  progress { width: 100%; }
+  pre { height: 24rem; overflow: auto; padding: .6rem; border: 1px solid #8886; border-radius: 4px;
+        font: 12px/1.4 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  footer { font-size: .8rem; opacity: .7; }
+</style>
+</head>
+<body>
+<h1 id="name"></h1>
+<p id="details"></p>
+<ol>
+  <li>Connect the board by its "USB-to-UART" port.</li>
+  <li>Press "Install firmware" and choose the board's serial port (CH343).</li>
+  <li>The serial log starts by itself afterwards. Use "Copy log" to send it back.</li>
+</ol>
+<p>
+  <button id="flash">Install firmware</button>
+  <button id="log">Reset board and show log</button>
+  <button id="stop">Stop log</button>
+</p>
+<progress id="progress" value="0" max="1"></progress>
+<p id="status">Ready.</p>
+<p><button id="copy">Copy log</button><button id="clear">Clear</button></p>
+<pre id="out"></pre>
+<footer>Everything is inside this file; nothing is loaded from the network. Flashing uses
+esptool-js (Espressif Systems, Apache-2.0), with pako and crypto-js (MIT).</footer>
+<script type="application/json" id="firmware-info">/*FIRMWARE_INFO*/</script>
+<script type="application/octet-stream" id="firmware-data">/*FIRMWARE_DATA*/</script>
+<script>/*INSTALLER_JS*/</script>
+</body>
+</html>

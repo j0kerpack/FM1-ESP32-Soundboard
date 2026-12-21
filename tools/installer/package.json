@@ -1,0 +1,12 @@
+{
+  "name": "fm1-soundboard-installer",
+  "private": true,
+  "description": "Builds a single-file HTML installer around a merged firmware image",
+  "dependencies": {
+    "crypto-js": "^4.2.0",
+    "esptool-js": "^0.5.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
