@@ -37,6 +37,10 @@ Proposed wiring (to confirm with the user; any free pins do):
 To confirm on the DAC module: that it needs no master clock (on these modules the SCK input is normally tied to
 ground and the chip makes its clock from BCK), and that the format jumper is set to I2S.
 
+Hints from other builders (community reports, not checked here): solder every header pin of the DAC module; the
+PCM5102's XSMT pin must be high or the output stays muted (many modules do this with a solder bridge on the back);
+SCK must be tied to ground.
+
 ## What is known about the FM-1's USB audio (InfeKt-FM1 firmware)
 
 - USB full speed, a composite device: USB MIDI and USB audio (UAC1) on one cable.
@@ -46,6 +50,15 @@ ground and the chip makes its clock from BCK), and that the format jumper is set
   neither supplied 5 V. So the ESP32 board probably does not have to supply 5 V to the FM-1 (to confirm).
 - The FM-1 renders audio in blocks of 128 frames (2.9 ms); its own output delay setting does not matter here.
 - Read everything else from the device: the first experiment with USB prints the FM-1's descriptors.
+
+Community reports (not checked here, partly contradicting the above):
+
+- A builder with another microcontroller as host: the FM-1 enumerates fine and shows an audio streaming interface
+  next to the MIDI one; in that build **the host had to supply the 5 V**. This contradicts the two-FM-1 observation
+  above, so plan for 5 V on the host port and test without it.
+- A builder with an ESP32-S3 as host for other USB devices: the host port needs power, which on a similar board
+  (YD-ESP32-S3) means bridging the "USB-OTG" pads near that port; the ESP32-S3 has few USB host channels, so do not
+  open more endpoints than needed; a poor USB hub caused crackling, so connect the FM-1 directly.
 
 ## Open questions
 
@@ -64,6 +77,14 @@ ground and the chip makes its clock from BCK), and that the format jumper is set
    milliseconds, measure what is reached.
 5. **Power and noise.** USB power from a computer or charger into the ESP32 board and the DAC: check hum and noise
    on the DAC output, with the FM-1 on battery and while it charges.
+
+## How a round works
+
+The cloud session builds the firmware with ESP-IDF and hands over **one merged .bin file** (boot loader, partition
+table and application in one, to be written at address 0). The user flashes it in the browser with Espressif's web
+flasher (Chrome or Edge) over the "USB-to-UART" port, reads the serial log there (115200 baud) and sends the log
+back. Each build prints a line with its name and build time first, so a log can be matched to a build. Whether the
+ESP-IDF toolchain installs in the cloud session has not been tried; if a download host is blocked, say which.
 
 ## Order of experiments
 

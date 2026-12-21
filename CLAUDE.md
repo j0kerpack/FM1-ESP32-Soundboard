@@ -31,6 +31,7 @@ and the order of experiments.
 1. Read `docs/brief.md`. Ask the user for anything marked "to confirm" before relying on it (wiring, jumpers, power).
 2. One experiment at a time, in the brief's order; each ends with a serial log the user sends back and a short entry
    in `docs/log.md` (what was flashed, what was seen).
-3. ESP-IDF (not Arduino) unless the user wants otherwise; state the IDF version used. Check Espressif's current
+3. ESP-IDF (not Arduino; the user agreed); state the IDF version used. Hand over one merged .bin per round, as
+   `docs/brief.md` ("How a round works") says; do not commit build outputs. Check Espressif's current
    documentation for the USB host and I2S APIs rather than relying on memory.
 4. Audio first: no dropouts, stable clock. Features (MIDI, display, Wi-Fi) only after the audio path is proven.
