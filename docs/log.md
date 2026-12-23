@@ -24,3 +24,28 @@ One entry per round: what was built or flashed, what was seen. "Built" means bui
   ```
 
 - Not tested on hardware. Result: (to be filled in from the user's serial log)
+
+## 2026-12-23 — Experiment 2 (I2S alone): built, not yet flashed
+
+- DAC module, from the seller's description the user sent (not checked on the part): supply DC 5 V to 10 V on VCC;
+  no master clock needed (the chip's PLL makes it from BCK); format I2S or left-justified by a manual switch; filter
+  by the FLT port. The description warns that on one variant of the board the BCK and DATA markings are swapped.
+- Wiring used by this build: BCK = GPIO 5, LRCK = GPIO 6, DATA = GPIO 7, GND, VCC to the board's 5V pin. FLT open.
+- Built from commit 68b2424 with ESP-IDF v6.1.1: merged image of 284224 bytes. 1 kHz sine, 44.1 kHz, 16-bit
+  stereo, both channels, -20 dBFS (peak 3277 of 32767). The identity lines of experiment 1 are still printed, so
+  this image also answers experiment 1.
+- Expected serial output, the last line repeating every 5 s:
+
+  ```
+  I (...) fm1: fm1-soundboard 68b2424, built Dec 23 2026 08:42:45, ESP-IDF v6.1.1
+  I (...) fm1: chip: 2 cores, revision v0.x
+  I (...) fm1: flash: 16 MB
+  I (...) fm1: psram: 8 MB
+  I (...) fm1: i2s: 44100 Hz, 16-bit stereo, BCK=GPIO5 LRCK=GPIO6 DATA=GPIO7, no MCLK
+  I (...) fm1: tone: 1000 Hz on both channels, peak 3277 of 32767 (-20 dBFS)
+  I (...) fm1: i2s: 220500 frames total, 44100.0 frames/s, underruns 0, write errors 0
+  ```
+
+  The frames/s figure is counted against the ESP32's own timer, which runs from the same crystal as the I2S clock:
+  it shows the rate the clock divider really gives, not the crystal's error.
+- Not tested on hardware. Result: (to be filled in from the user's serial log and what was heard)
