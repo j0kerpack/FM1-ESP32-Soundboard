@@ -16,10 +16,13 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
-/* Wiring to the PCM5102A module, as in docs/brief.md */
-#define PIN_I2S_BCK   GPIO_NUM_5
-#define PIN_I2S_LRCK  GPIO_NUM_6
-#define PIN_I2S_DATA  GPIO_NUM_7
+/*
+ * Wiring to the PCM5102A module. These three pins go to nothing else on the
+ * board; GPIO 4 to 18 are avoided because they run to the camera connector.
+ */
+#define PIN_I2S_BCK   GPIO_NUM_1
+#define PIN_I2S_DATA  GPIO_NUM_42
+#define PIN_I2S_LRCK  GPIO_NUM_41
 
 #define SAMPLE_RATE   44100
 #define TONE_HZ       1000
